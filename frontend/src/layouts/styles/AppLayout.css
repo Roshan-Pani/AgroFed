@@ -1,0 +1,233 @@
+/* =========================================================
+   IMPORT DESIGN TOKENS
+   Single source of truth for all CSS variables
+   ========================================================= */
+@import "./tokens.css";
+
+/* =========================================================
+   GLOBAL RESET & TYPOGRAPHY
+   Base styles applied to all elements
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+/* =========================================================
+   APP BACKGROUND
+   Full viewport background with agricultural image
+   ========================================================= */
+.app-background {
+  min-height: 100vh;
+  background-image: var(--app-bg-image);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* =========================================================
+   APP SHELL
+   Main layout container with sidebar and content area
+   Uses CSS Grid for responsive two-column layout
+   ========================================================= */
+.app-shell {
+  min-height: 100vh;
+  padding: var(--space-app-padding);
+  display: grid;
+  grid-template-columns: var(--size-sidebar-width) 1fr;
+  gap: var(--space-shell-gap);
+  background-color: var(--color-app-shell-overlay);
+  backdrop-filter: blur(var(--blur-shell));
+  overflow: hidden;
+}
+
+/* Collapsed state - reduces sidebar width */
+.app-shell.sidebar-collapsed {
+  --size-sidebar-width: var(--size-sidebar-width-collapsed);
+}
+
+.app-shell.mobile-layout {
+  grid-template-columns: 0 1fr;
+  padding: 0.5rem;
+}
+
+/* =========================================================
+   CONTENT COLUMN
+   Container for header and main content area
+   ========================================================= */
+.content {
+  display: grid;
+  grid-template-rows: var(--size-header-height) 1fr;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: var(--shadow-shell);
+  border-radius: var(--radius-shell);
+  overflow: hidden;
+}
+
+/* =========================================================
+   HEADER BAR
+   Top navigation bar containing page title and actions
+   ========================================================= */
+.headbar {
+  background-color: var(--color-shell-bg);
+  border-radius: var(--radius-shell);
+  padding: var(--space-shell-padding);
+  overflow: hidden;
+  transition: box-shadow var(--transition-fast);
+  /* Rounded corners only on top */
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+   Scrollable container for page content
+   ========================================================= */
+.main-content {
+  background-color: var(--color-shell-bg);
+  border-radius: var(--radius-shell);
+  padding: var(--space-shell-padding);
+  overflow: auto;
+  min-height: 0;
+  transition: box-shadow var(--transition-fast);
+  /* Rounded corners only on bottom */
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* =========================================================
+   HEADER LAYOUT
+   Flexbox container for header content (title + actions)
+   ========================================================= */
+.headbar-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Left section - contains page title */
+.headbar-shell .left {
+  height: 100%;
+  width: var(--size-headbar-left-width);
+  display: flex;
+  align-items: baseline;
+  padding: var(--space-app-padding);
+  overflow: hidden;
+  background-color: var(--headbar-left-bg);
+  border-radius: var(--radius-headbar-left);
+}
+
+/* Right section - contains action buttons */
+.headbar-shell .right {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-headbar-gap);
+}
+
+/* =========================================================
+   ICON BUTTONS
+   Circular buttons for notifications and profile
+   ========================================================= */
+.icon-btn {
+  height: var(--size-icon-btn);
+  width: var(--size-icon-btn);
+  border-radius: var(--radius-icon-btn);
+  border: var(--icon-btn-border-width) solid var(--icon-btn-border-color);
+  background: var(--icon-btn-bg);
+  cursor: pointer;
+  font-size: var(--size-icon-btn-font);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-links);
+}
+
+.icon-btn:hover {
+  background: var(--icon-btn-bg-hover);
+}
+
+/* Profile button - uses accent color */
+.profile {
+  background: var(--color-accent-soft);
+}
+
+/* =========================================================
+   PAGE TITLE
+   Animated heading showing current page context
+   ========================================================= */
+.page-title {
+  font-size: clamp(
+    var(--font-page-title-min),
+    var(--font-page-title-fluid),
+    var(--font-page-title-max)
+  );
+  font-weight: var(--font-page-title-weight);
+  color: var(--color-text-primary);
+  animation: canvaPopIn var(--anim-title-duration) var(--anim-title-easing) both;
+  text-shadow: var(--shadow-title);
+}
+
+/* Slide-in animation for page title */
+@keyframes canvaPopIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   Mobile and tablet optimizations
+   ========================================================= */
+
+@media (max-width: 768px) {
+  /* Mobile layout - sidebar handled separately */
+  .app-shell.mobile-layout {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+  
+  /* Increase title width on mobile */
+  .headbar-shell .left {
+    width: 60%;
+  }
+  
+  /* Smaller title text on mobile */
+  .page-title {
+    font-size: clamp(0.8rem, 4vw, 1.2rem);
+  }
+  
+  /* Smaller icon buttons on mobile */
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Show hamburger button */
+  .hamburgerButton {
+    display: block !important;
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+  }
+}

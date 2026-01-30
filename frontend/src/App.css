@@ -1,42 +1,52 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+
+@import "tailwindcss";
+
+/* App background: blurred image with a whiteish overlay
+	 Uses an image from src/assets/images. Adjust the filename below if you
+	 prefer a different picture (Picture2.jpg / Picture3.jpg exist).
+*/
+
+html, body, #root {
+	height: 100%;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+body {
+	margin: 0;
+	min-height: 100vh;
+	position: relative;
+	isolation: isolate; /* keep pseudo elements behind content */
+	background-color: #ffffff; /* fallback */
+	font-family: inherit;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Layer 1: the blurred photo (fixed so it fills viewport) */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background-image: url('./assets/images/Picture.jpeg');
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	filter: blur(8px) brightness(0.95);
+	transform: scale(1.03); /* hide blur edges */
+	z-index: -2;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Layer 2: subtle whiteish overlay to soften colors */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background: rgba(248, 249, 220, 0.689);
+	z-index: -1;
+	pointer-events: none;
 }
 
-.card {
-  padding: 2em;
+/* Ensure the React root and app content sit above the background layers */
+#root, .app, .App {
+	position: relative;
+	z-index: 0;
 }
 
-.read-the-docs {
-  color: #888;
-}
+
